@@ -1,134 +1,98 @@
-laptop_stock = 0
-phone_stock = 0
-tablet_stock = 0
+laptop = 0
+phone = 0
+tablet = 0
+
 while True:
-    print("\n===== MENU QUẢN LÝ KHO =====")
-    print("1. Xem báo cáo tồn kho")
-    print("2. Nhập kho")
-    print("3. Xuất kho")
-    print("4. Cảnh báo tồn kho thấp")
-    print("5. Thoát")
-    print("============================")
 
-    menu_choice = input("Chọn chức năng: ")
+    print("===== MENU =====")
+    print("1 xem kho")
+    print("2 nhap kho")
+    print("3 xuat kho")
+    print("4 canh bao")
+    print("5 thoat")
 
-    if menu_choice == "1":
+    choose = input("chon di: ")
 
-        print("\n===== BÁO CÁO TỒN KHO =====")
+    if choose == 1:  
 
-        print(f"Laptop ({laptop_stock}): ", end="")
-        for i in range(laptop_stock):
+        print("Laptop:", laptop)
+        for i in range(laptop + 1):  
             print("*", end="")
-        print()
 
-        print(f"Phone ({phone_stock}): ", end="")
-        for i in range(phone_stock):
-            print("*", end="")
-        print()
+        print("\nPhone:", phone)
+        for i in range(phone):
+            print("*")
 
-        print(f"Tablet ({tablet_stock}): ", end="")
-        for i in range(tablet_stock):
-            print("*", end="")
-        print()
+        print("Tablet:", tablet)
+        for i in range(tablet):
+            print("*", end=" ")
 
-        print("===========================")
+    elif choose == "2":
 
-    elif menu_choice == "2":
+        print("1 laptop")
+        print("2 phone")
+        print("3 tablet")
 
-        print("\n--- NHẬP KHO ---")
-        print("1. Laptop")
-        print("2. Phone")
-        print("3. Tablet")
+        sp = input("chon san pham")
 
-        product_choice = input("Chọn sản phẩm: ")
+        sl = input("nhap so luong: ")   
 
-        while True:
-            quantity = int(input("Nhập số lượng: "))
+        if sl < "0":   #
+            print("khong hop le")
 
-            if quantity < 0:
-                print("Số lượng không được âm. Vui lòng nhập lại!")
-                continue
+        if sp == "1":
+            laptop = laptop + int(sl)
+
+        elif sp == "2":
+            phone += sl  
+
+        elif sp == "3":
+            tablet = tablet + int(sl)
+
+        print("nhap thanh cong")
+
+    elif choose == "3":
+
+        print("xuat kho")
+
+        sp = input("chon sp: ")
+        sl = int(input("so luong xuat"))
+
+        if sp == "1":
+
+            if sl > laptop:
+                print("khong du hang")
+
+            laptop = laptop - sl  
+
+        elif sp == "2":
+
+            if sl > phone:
+                print("khong du")
+
             else:
-                break
+                phone = phone - sl
 
-        if product_choice == "1":
-            laptop_stock += quantity
-            print("Nhập Laptop thành công!")
+        elif sp == "3":
 
-        elif product_choice == "2":
-            phone_stock += quantity
-            print("Nhập Phone thành công!")
+            tablet = tablet - sl   
 
-        elif product_choice == "3":
-            tablet_stock += quantity
-            print("Nhập Tablet thành công!")
+        print("xuat xong")
+
+    elif choose == "4":
+
+        if laptop <= 5:
+            print("Laptop sap het")
+
+        if phone <= 5:
+            print("Phone sap het")
+
+        if tablet <= 5:
+            print("Tablet sap het")
 
         else:
-            print("Sản phẩm không hợp lệ!")
+            print("Kho van ok")  
 
-    elif menu_choice == "3":
-
-        print("\n--- XUẤT KHO ---")
-        print("1. Laptop")
-        print("2. Phone")
-        print("3. Tablet")
-
-        product_choice = input("Chọn sản phẩm: ")
-
-        while True:
-            quantity = int(input("Nhập số lượng xuất: "))
-
-            if quantity < 0:
-                print("Số lượng không được âm. Vui lòng nhập lại!")
-                continue
-            else:
-                break
-
-        if product_choice == "1":
-
-            if quantity > laptop_stock:
-                print("Không đủ hàng!")
-            else:
-                laptop_stock -= quantity
-                print("Xuất Laptop thành công!")
-
-        elif product_choice == "2":
-
-            if quantity > phone_stock:
-                print("Không đủ hàng!")
-            else:
-                phone_stock -= quantity
-                print("Xuất Phone thành công!")
-
-        elif product_choice == "3":
-
-            if quantity > tablet_stock:
-                print("Không đủ hàng!")
-            else:
-                tablet_stock -= quantity
-                print("Xuất Tablet thành công!")
-
-        else:
-            print("Sản phẩm không hợp lệ!")
-
-    elif menu_choice == "4":
-
-        print("\n===== CẢNH BÁO TỒN KHO =====")
-
-        if laptop_stock < 5:
-            print("Laptop sắp hết hàng!")
-
-        if phone_stock < 5:
-            print("Phone sắp hết hàng!")
-
-        if tablet_stock < 5:
-            print("Tablet sắp hết hàng!")
-
-        print("============================")
-
-    elif menu_choice == "5":
-        print("Thoát chương trình...")
-        break
-
-    else:
-        print("Lựa chọn không hợp lệ!")
+    elif choose == "5":
+        print("bye")
+        exit ()
